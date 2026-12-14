@@ -119,6 +119,15 @@ textarea{width:100%;margin-top:12px;background:#141414;border:1px solid #333333;
 .nbtn.primary small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:3px}
 .nbtn:disabled{opacity:.35}
 
+.ready{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:41;max-width:820px;
+ margin:0 auto;background:#1a0000;border:2px solid #ea0000;border-radius:20px;padding:14px 18px;display:flex;
+ align-items:center;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.ready .lab{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ea0000}
+.ready .nm{font-size:17px;font-weight:700;margin-top:3px;line-height:1.2}
+.ready .cd{margin-left:auto;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
+ font-family:"Avenir Next Condensed","Helvetica Neue",sans-serif}
+.ready button{padding:12px 16px;border-radius:14px;border:1px solid #ea0000;font-size:15px;font-weight:800;
+ text-transform:uppercase;font-family:"Avenir Next Condensed","Helvetica Neue",sans-serif}
 .timer{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:40;max-width:820px;
  margin:0 auto;background:#160000;border:1px solid #ea0000;border-radius:20px;padding:16px 20px;display:flex;
  align-items:center;gap:16px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
@@ -150,17 +159,18 @@ textarea{width:100%;margin-top:12px;background:#141414;border:1px solid #333333;
 <body>
 <div id="app"></div>
 <div id="timer"></div>
+<div id="ready"></div>
 <script>
 /* ==================== PROGRAM ==================== */
 var PROGRAM=[
 {id:"d1",title:"Lower Body Power + Rotation",time:"35 to 45 min",
  ex:[
-  {n:"Cable Squat to Press",s:3,r:"5",tempo:"Explosive",w:40,wu:"lb",cue:"Move fast. Stand, then press."},
+  {n:"Cable Squat to Chest Press",s:3,r:"5",tempo:"Explosive",w:40,wu:"lb",cue:"Stand up fast, then punch straight out at chest height. Hands never go above the shoulders."},
   {n:"Vertical Jump",s:3,r:"5",tempo:"Explosive",w:0,wu:"bodyweight",cue:"Max height. Reset each rep."},
-  {n:"DB Romanian Deadlift",s:3,r:"8",tempo:"3-0-1-0",w:40,wu:"lb DBs",cue:"Hinge. Keep the weights close."},
-  {n:"Cable Rotational Press",s:3,r:"8 / side",tempo:"Controlled",w:30,wu:"lb",cue:"Turn hips and torso together."},
+  {n:"DB Romanian Deadlift",s:3,r:"8",tempo:"3-0-1-0",w:40,wu:"lb DBs",cue:"Hinge, weights close to the legs. Shoulders stay packed down, no shrug at the top."},
+  {n:"Cable Rotational Press",s:3,r:"8 / side",tempo:"Controlled",w:30,wu:"lb",cue:"Cable at chest height. Turn hips and torso together, arms just follow the body."},
   {n:"Bulgarian Split Squat",s:3,r:"8 / leg",tempo:"2-0-1-0",w:25,wu:"lb DBs",cue:"Front foot pressure. Tall posture."},
-  {n:"Low-to-High Cable Lift",s:3,r:"10 / side",tempo:"Controlled",w:25,wu:"lb",cue:"Drive up and across the body."},
+  {n:"Mid-Level Cable Rotation",s:3,r:"10 / side",tempo:"Controlled",w:25,wu:"lb",cue:"Cable set at chest height. Turn hips and ribs together, hands stay level with the sternum."},
   {n:"Hamstring Curl",s:2,r:"12",tempo:"2-1-2-0",w:70,wu:"lb",cue:"Control the curl down."},
   {n:"Pallof Press Hold",s:3,r:"20 sec / side",tempo:"Hold",w:25,wu:"lb",cue:"Do not let the torso rotate."}
  ],
@@ -168,26 +178,26 @@ var PROGRAM=[
 
 {id:"d2",title:"Upper Body Speed + Stability",time:"35 to 45 min",
  ex:[
-  {n:"Explosive Cable Chest Press",s:3,r:"5",tempo:"Explosive",w:30,wu:"lb",cue:"Punch fast. Ribs down."},
+  {n:"Neutral-Grip DB Floor Press",s:3,r:"5",tempo:"Explosive",w:35,wu:"lb DBs",cue:"Palms face each other, elbows stop on the floor. Press fast from there, no deep stretch at the bottom."},
   {n:"Explosive Cable Row",s:3,r:"5",tempo:"Explosive",w:40,wu:"lb",cue:"Pull fast. Control the return."},
-  {n:"Single Arm Cable Press",s:3,r:"8 / side",tempo:"2-0-1-0",w:25,wu:"lb",cue:"Stay square. Press strong."},
+  {n:"Single Arm Neutral-Grip Press",s:3,r:"8 / side",tempo:"2-0-1-0",w:25,wu:"lb",cue:"Palm turned in, elbow close to the ribs. Stay square, press straight out, stop short of locking the shoulder forward."},
   {n:"Single Arm Cable Row",s:3,r:"8 / side",tempo:"2-0-1-0",w:35,wu:"lb",cue:"Elbow to pocket."},
   {n:"Pallof Walkout",s:3,r:"8 / side",tempo:"Controlled",w:20,wu:"lb",cue:"Brace, step out slowly."},
-  {n:"Half-Kneeling Pulldown",s:3,r:"10 / side",tempo:"2-1-1-0",w:40,wu:"lb",cue:"Glute squeezed. Rib cage down."},
-  {n:"Face Pull",s:3,r:"15",tempo:"2-1-2-0",w:25,wu:"lb",cue:"Pull to eye line."},
-  {n:"Cable Y Raise",s:2,r:"12",tempo:"Controlled",w:10,wu:"lb",cue:"Light load. Clean pattern."}
+  {n:"Chest-Supported DB Row",s:3,r:"10",tempo:"2-1-1-0",w:30,wu:"lb DBs",cue:"Chest on an incline bench. Elbows to the pockets. Arms start level with the bench, never above it."},
+  {n:"Wide Cable Row to Sternum",s:3,r:"15",tempo:"2-1-2-0",w:25,wu:"lb",cue:"Elbows at chest height, pull wide to the sternum, squeeze the blades. No shrug, no high elbows."},
+  {n:"Cable External Rotation",s:2,r:"12 / side",tempo:"Controlled",w:10,wu:"lb",cue:"Elbow pinned at your side, forearm turns out. Slow, light, nothing above shoulder height."}
  ],
  blocks:[{n:"A",tag:"Power",rest:60,ex:[0,1]},{n:"B",tag:"Strength",rest:45,ex:[2,3,4]},{n:"C",tag:"Shoulders + finish",rest:45,ex:[5,6,7]}]},
 
 {id:"d3",title:"Athletic Strength + Conditioning",time:"35 to 45 min",
  ex:[
-  {n:"Goblet Squat",s:4,r:"10",tempo:"2-0-1-0",w:50,wu:"lb DB",cue:"Smooth reps. No grind."},
-  {n:"Cable Chop",s:4,r:"10 / side",tempo:"Controlled",w:25,wu:"lb",cue:"Hips lead, ribs follow."},
+  {n:"Goblet Squat",s:4,r:"10",tempo:"2-0-1-0",w:50,wu:"lb DB",cue:"Hold the DB low on the chest, off the throat. Smooth reps, no grind."},
+  {n:"Chest-Height Cable Chop",s:4,r:"10 / side",tempo:"Controlled",w:25,wu:"lb",cue:"Start at chest height, finish at the opposite hip. Hips lead, ribs follow, hands stay below the shoulders."},
   {n:"Reverse Lunge",s:4,r:"8 / leg",tempo:"2-0-1-0",w:25,wu:"lb DBs",cue:"Step back. Drive through the front heel."},
   {n:"Standing Cable Row",s:4,r:"12",tempo:"2-1-1-0",w:45,wu:"lb",cue:"Tall posture."},
   {n:"Cable Press",s:4,r:"12",tempo:"2-0-1-0",w:35,wu:"lb",cue:"Brace. Finish long."},
   {n:"Single-Leg RDL",s:4,r:"8 / leg",tempo:"Controlled",w:25,wu:"lb DB",cue:"Hips square. Soft knee."},
-  {n:"Farmer Carry",s:4,r:"40 to 60 steps",tempo:"Steady",w:60,wu:"lb DBs",cue:"Tall walk. Quiet ribs."},
+  {n:"Farmer Carry",s:4,r:"40 to 60 steps",tempo:"Steady",w:45,wu:"lb DBs",cue:"Shoulders packed down, no shrug. Lighter than usual while things are cranky, tall walk, quiet ribs."},
   {n:"Leg Extension",s:2,r:"12",tempo:"2-1-2-0",w:80,wu:"lb",cue:"Control the top squeeze."},
   {n:"Leg Curl",s:2,r:"12",tempo:"2-1-2-0",w:70,wu:"lb",cue:"Hamstring finish."}
  ],
@@ -195,9 +205,9 @@ var PROGRAM=[
 
 {id:"d4",title:"Speed + Recovery",time:"20 to 30 min",
  ex:[
-  {n:"Cable Rotations",s:3,r:"8 / side",tempo:"Fast",w:25,wu:"lb",cue:"Light and quick."},
+  {n:"Cable Rotations",s:3,r:"8 / side",tempo:"Fast",w:25,wu:"lb",cue:"Cable at chest height. Light and quick, hands stay below the shoulders."},
   {n:"Step-Behind Rotations",s:3,r:"6 / side",tempo:"Fast",w:20,wu:"lb",cue:"Sequence feet, then hips, then torso."},
-  {n:"Face Pull",s:2,r:"15",tempo:"Controlled",w:20,wu:"lb",cue:"Clean shoulder blades."},
+  {n:"Wide Cable Row to Sternum",s:2,r:"15",tempo:"Controlled",w:20,wu:"lb",cue:"Elbows at chest height, blades together, shoulders stay down."},
   {n:"Band Pull Apart",s:2,r:"20",tempo:"Controlled",w:0,wu:"band",cue:"Wide chest."},
   {n:"90/90 Hip Flow",s:2,r:"5 / side",tempo:"Flow",w:0,wu:"bodyweight",cue:"Move slowly."},
   {n:"Walk / Easy Circuit",s:1,r:"10 min",tempo:"Easy",w:0,wu:"easy",cue:"Nasal breathing pace."}
@@ -212,9 +222,9 @@ var PROGRAM=[
   {n:"Open Book Rotation",s:2,r:"8 / side",tempo:"Slow",w:0,wu:"bodyweight",cue:"Side lying, knees stacked and quiet. Follow the top hand with your eyes."},
   {n:"Quadruped T-Spine Rotation",s:2,r:"8 / side",tempo:"Slow",w:0,wu:"bodyweight",cue:"Hand behind the head, hips locked. Turn from the mid back, not the low back."},
   {n:"Cat / Camel",s:2,r:"8",tempo:"Flow",w:0,wu:"bodyweight",cue:"Move segment by segment. Breathe out at the top of the round."},
-  {n:"Seated Trunk Rotation",s:2,r:"10 / side",tempo:"Slow",w:0,wu:"club across shoulders",cue:"Knees pinned, lower body quiet. Turn against it and feel the mid back work."},
-  {n:"Shoulder Pass-Throughs",s:2,r:"10",tempo:"Slow",w:0,wu:"club or band",cue:"Wide grip, slow, no shrugging. Narrow the grip only if it stays smooth."},
-  {n:"Wall Angels",s:2,r:"10",tempo:"Slow",w:0,wu:"bodyweight",cue:"Low back flat to the wall, wrists stay in contact. Small range done right beats big and sloppy."},
+  {n:"Seated Trunk Rotation",s:2,r:"10 / side",tempo:"Slow",w:0,wu:"arms crossed on chest",cue:"Arms crossed over the chest, nothing resting on the neck. Knees pinned, turn against them."},
+  {n:"Doorway Pec Stretch",s:2,r:"45 sec / side",tempo:"Hold",w:0,wu:"bodyweight",cue:"Forearm on the frame at shoulder height, step through gently and turn away. Easy pressure only, back off well before anything pinches."},
+  {n:"Wall Slides to Shoulder Height",s:2,r:"10",tempo:"Slow",w:0,wu:"bodyweight",cue:"Back flat on the wall, slide up and STOP at shoulder height. Do not chase range."},
   {n:"Standing Hamstring Sweep",s:2,r:"10 / side",tempo:"Slow",w:0,wu:"bodyweight",cue:"Flat back hinge, sweep the toe up. Back stays long the whole time."},
   {n:"Ankle Wall Dorsiflexion",s:2,r:"10 / side",tempo:"Slow",w:0,wu:"bodyweight",cue:"Knee tracks over the toe, heel glued down. This is where the downswing gets its ground."},
   {n:"Deep Squat Hold",s:1,r:"60 sec",tempo:"Hold",w:0,wu:"bodyweight",cue:"Sit in the bottom, elbows pry the knees out, chest up. Breathe."},
@@ -227,22 +237,23 @@ var PROGRAM=[
 var WARMUP=[
  {n:"Cat / Camel",t:40,cue:"On all fours. Round the back, then open the chest. Breathe out at the top."},
  {n:"90/90 Hip Switches",t:60,cue:"Sit tall, drop the knees side to side. Chest stays proud, hands off the floor if you can."},
- {n:"World's Greatest Stretch",t:60,cue:"Long lunge, elbow toward the instep, then reach up and turn. Alternate sides."},
+ {n:"World's Greatest Stretch",t:60,cue:"Long lunge, elbow toward the instep, then reach across and open the chest. Hand stays at shoulder height."},
  {n:"Open Book Rotation",t:45,cue:"Side lying, knees stacked, top hand opens across. Follow your hand with your eyes."},
  {n:"Leg Swings",t:60,cue:"Front to back, then side to side. Hold something, stay tall, let them get bigger."},
- {n:"Trunk Rotations with a Club",t:45,cue:"Club across the shoulders. Turn against a quiet lower body, both directions."},
- {n:"Shoulder Pass-Throughs",t:30,cue:"Wide grip on a club or band. Slow, no shrugging."},
- {n:"Squat to Reach",t:40,cue:"Squat down, reach one arm tall, open the chest. Alternate sides."},
+ {n:"Trunk Rotations with a Club",t:45,cue:"Club held across the chest, not on the neck. Turn against a quiet lower body, both directions."},
+ {n:"Band Pull-Aparts at Chest",t:30,cue:"Band at chest height, pull apart, blades together. Shoulders down, arms stay low."},
+ {n:"Squat to Rotation",t:40,cue:"Squat down, reach one arm across and open the chest. Hand stays at shoulder height. Alternate sides."},
  {n:"Ramp-Up Swings",t:45,cue:"Half speed, three quarter, then full. No ball. This is the switch that turns speed on."}
 ];
 var RULES=["Move fast on power exercises.","Stop each set with 2 reps left.","No soreness that affects golf.",
- "Warm up every session.","Use Yellow or Red days when stiff.","Log Uneekor speed after training."];
+ "Warm up every session.","Use Yellow or Red days when stiff.","No overhead loading. Nothing above shoulder height, nothing resting on the neck.","Log Uneekor speed after training."];
 
 /* ==================== STORAGE ==================== */
 var KEY="ogt-v3",mem={};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return mem}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){mem=o}}
 var DB=load(); if(!DB.weights)DB.weights={}; if(!DB.history)DB.history={};
+if(DB.getReady===undefined)DB.getReady=15;
 function saveLive(){
  try{
   if(!S.sess){DB.live=null;save(DB);return}
@@ -278,7 +289,7 @@ function beep(times,hz){if(!actx)return;var t=actx.currentTime;
   g.gain.exponentialRampToValueAtTime(.001,t+i*.28+.22);o.start(t+i*.28);o.stop(t+i*.28+.25);}}
 
 /* ==================== STATE ==================== */
-var S={view:"home",day:0,readiness:"GREEN",sess:null,blocks:null,all:{},bmap:{},bi:0,round:0,pos:0,
+var S={view:"home",day:0,readiness:"GREEN",sess:null,blocks:null,all:{},bmap:{},bi:0,round:0,pos:0,ready:0,rt:null,
        t:null,tleft:0,tmode:null,wi:0,wleft:0,wpaused:false};
 var app=document.getElementById("app"),tEl=document.getElementById("timer");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -293,7 +304,7 @@ function wOf(i){var e=EX(i),k=e.n;
 
 /* ==================== HOME ==================== */
 function home(){
- stopTimer();S.view="home";
+ stopTimer();stopReady();S.view="home";
  var h='<div class="wrap"><div class="hero"><div class="tiny">Olsen Golf Performance</div>'
   +'<h1>Power Development</h1><p>Rotation blocks. Two or three lifts, minimal rest, get out.</p></div>'
   +((DB.live&&DB.live.all)?('<button class="card" style="border-color:#ea0000" onclick="resumeLive()">'
@@ -313,6 +324,10 @@ function home(){
    +'<div class="sub">'+d.blocks.length+' blocks &middot; '+d.ex.length+' exercises &middot; '+d.time
    +(last?' &middot; last '+esc(last):'')+'</div></div><div class="chev">&rsaquo;</div></button>';
  });
+ h+='<button class="card" style="margin-top:18px;padding:16px 20px" onclick="cycleReady()">'
+  +'<div style="flex:1;min-width:0"><h2 style="font-size:18px;margin:0 0 3px">Get ready countdown</h2>'
+  +'<div class="sub">A pause before each exercise so you can get to the station and set up.</div></div>'
+  +'<div class="badge" style="font-size:16px;padding:8px 14px">'+(DB.getReady?DB.getReady+' sec':'Off')+'</div></button>';
  h+='<details class="rules"><summary>Training rules</summary><ol>';
  RULES.forEach(function(r){h+='<li>'+esc(r)+'</li>'});
  h+='</ol><div class="legend">'
@@ -323,6 +338,10 @@ function home(){
 }
 
 /* ==================== READINESS ==================== */
+function cycleReady(){
+ var opts=[0,10,15,20,30],i=opts.indexOf(DB.getReady);
+ DB.getReady=opts[(i+1)%opts.length];save(DB);home();
+}
 function startDay(i){
  S.day=i;
  if(S.all[PROGRAM[i].id]){openDay(i);return}
@@ -361,7 +380,7 @@ function closeSheet(){var n=document.querySelectorAll(".sheet");if(n.length)n[n.
 /* ==================== DAY / BLOCK LIST ==================== */
 function blockDone(b){var done=true;b.ex.forEach(function(i){if(doneSets(i)<setsFor(i))done=false});return done}
 function dayView(){
- stopTimer();S.view="day";
+ stopTimer();stopReady();S.view="day";
  var d=D(),tot=0,got=0;
  d.ex.forEach(function(e,i){tot+=setsFor(i);got+=doneSets(i)});
  var h='<div class="top"><div class="toprow"><button class="back" onclick="home()">&lsaquo; Days</button>'
@@ -418,7 +437,7 @@ function runBlock(bi){
  S.round=r;var act=activeIn(b,r);
  S.pos=act.length?act[0]:0;
  for(var k=0;k<act.length;k++){if(!(S.sess.sets[b.ex[act[k]]]||[])[r]){S.pos=act[k];break}}
- S.view="run";render();
+ S.view="run";render();startReady();
 }
 function nextUp(){
  var b=S.blocks[S.bi],act=activeIn(b,S.round);
@@ -439,10 +458,11 @@ function doneSet(){
  var nx=nextUp();
  if(!nx){beep(3,660);blockDoneView();return}
  S.pos=nx.pos;S.round=nx.round;
- if(nx.rest&&b.rest>0)startTimer(b.rest,"round");else stopTimer();
+ if(nx.rest&&b.rest>0){stopReady();startTimer(b.rest,"round")}
+ else{stopTimer();startReady()}
  render();
 }
-function skipTo(p){S.pos=p;render()}
+function skipTo(p){S.pos=p;render();startReady()}
 function render(){
  if(S.view==="home")return home();
  if(S.view==="day")return dayView();
@@ -482,7 +502,7 @@ function render(){
  h+='<div class="nav"><div class="navrow">'
   +'<button class="nbtn" onclick="dayView()">Blocks</button>'
   +'<button class="nbtn primary" onclick="doneSet()">Set done<small>'+esc(lab)+'</small></button></div></div>';
- app.innerHTML=h;window.scrollTo(0,0);drawTimer();saveLive();
+ app.innerHTML=h;window.scrollTo(0,0);drawTimer();drawReady();saveLive();
 }
 function bump(dv){var b=S.blocks[S.bi],i=b.ex[S.pos],k=EX(i).n,v=parseFloat(wOf(i));
  if(isNaN(v))v=0;S.sess.w[k]=Math.max(0,v+dv);DB.weights[k]=S.sess.w[k];save(DB);render()}
@@ -490,7 +510,7 @@ function setW(v){var b=S.blocks[S.bi],i=b.ex[S.pos],k=EX(i).n,f=parseFloat(v);
  S.sess.w[k]=isNaN(f)?v:f;DB.weights[k]=S.sess.w[k];save(DB)}
 function setRpe(v){var i=S.blocks[S.bi].ex[S.pos];S.sess.rpe[i]=(S.sess.rpe[i]===v?null:v);render()}
 function blockDoneView(){
- stopTimer();
+ stopTimer();stopReady();
  var b=S.blocks[S.bi],nextIdx=-1;
  for(var k=S.bi+1;k<S.blocks.length;k++){if(!blockDone(S.blocks[k])){nextIdx=k;break}}
  var h='<div class="sheet"><div class="box" style="text-align:center">'
@@ -502,6 +522,29 @@ function blockDoneView(){
  app.innerHTML=h;
 }
 
+/* ==================== GET READY ==================== */
+function startReady(){
+ stopReady();
+ if(!DB.getReady||S.view!=="run")return;
+ S.ready=DB.getReady;
+ S.rt=setInterval(function(){
+  S.ready--;
+  if(S.ready<=0){beep(1,990);stopReady();return}
+  if(S.ready<=3)beep(1,620);
+  drawReady();
+ },1000);
+ drawReady();
+}
+function stopReady(){if(S.rt){clearInterval(S.rt);S.rt=null}S.ready=0;drawReady()}
+function drawReady(){
+ var el=document.getElementById("ready");if(!el)return;
+ if(!S.ready||S.view!=="run"||!S.blocks){el.innerHTML="";return}
+ var e=EX(S.blocks[S.bi].ex[S.pos]);
+ el.innerHTML='<div class="ready"><div style="min-width:0"><div class="lab">Get ready</div>'
+  +'<div class="nm">'+esc(e.n)+' &middot; '+esc(e.r)+'</div></div>'
+  +'<div class="cd">'+S.ready+'</div>'
+  +'<button onclick="stopReady()">Go now</button></div>';
+}
 /* ==================== TIMER ==================== */
 function startTimer(sec){stopTimer();S.tleft=sec;
  S.t=setInterval(function(){S.tleft--;if(S.tleft<=0){beep(2);stopTimer()}drawTimer()},1000);drawTimer()}
@@ -572,7 +615,7 @@ function exitWarm(){if(wTimer){clearInterval(wTimer);wTimer=null}if(S.sess)dayVi
 
 /* ==================== SUMMARY ==================== */
 function summary(){
- stopTimer();if(wTimer){clearInterval(wTimer);wTimer=null}
+ stopTimer();stopReady();if(wTimer){clearInterval(wTimer);wTimer=null}
  var d=D(),rows="",sets=0,vol=0,lines=[];
  d.ex.forEach(function(e,i){
   var ds=doneSets(i),ns=setsFor(i);if(ds===0&&ns===0)return;sets+=ds;
