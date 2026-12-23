@@ -202,11 +202,15 @@ textarea{width:100%;margin-top:12px;background:#141414;border:1px solid #333333;
 #toast.on{opacity:1}
 .wu{padding-top:18px}.wu .media{max-width:460px;margin:0 auto}.wu .warn{max-width:460px;margin:12px auto 0}
 .wu .num{font-size:92px}.wu h2{margin:8px 0 6px;font-size:30px}.wu .cue2{color:#ffffff}.ring i{transition:width .3s linear}
-.wside{margin-top:16px;min-height:24px;font-size:20px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ff5c5c;font-family:"Avenir Next Condensed","Helvetica Neue",sans-serif}
-.wside.prep{color:#e3b341}
 .wrowb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 0;border-top:1px solid #262626;font-size:16px;color:#c4c4c4}
 .wrowb b{font-weight:600}.wrowb.on b{color:#ffffff;font-weight:800}.wrowb span:last-child{margin-left:auto;white-space:nowrap}
 .rules summary .sub{font-size:14px;font-weight:600;color:#c4c4c4;margin-top:4px}.sum td small{display:block;color:#c4c4c4;font-size:14px;font-weight:500}
+.cue10{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1100px;margin:0 auto;padding:18px}
+.cue10 div{background:#141414;border:1px solid #262626;border-radius:16px;padding:14px 8px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cue10 .ico{color:#ea0000;width:100%;max-width:170px;height:auto;aspect-ratio:1;min-height:0}
+.cue10 b{font-size:17px;line-height:1.2;margin-top:6px}.cue10 span{font-size:16px;color:#d6d6d6;margin-top:6px}
+@media(max-width:640px),(orientation:portrait){.cue10{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px;min-height:calc(100dvh - 58px);grid-auto-rows:1fr}
+ .cue10 div{padding:4px 6px 8px;justify-content:center}.cue10 .ico{width:9dvh;min-width:64px}.cue10 b{font-size:clamp(15px,1.9dvh,24px);margin-top:0}.cue10 span{font-size:clamp(15px,1.8dvh,22px);margin-top:2px}}
 @media(max-width:430px){.nbtn{font-size:16px;padding:16px 0}.wu .num{font-size:76px}.exhead-tap h2{font-size:26px}.toprow .t{font-size:13px}.sp{min-width:92px;font-size:13px}.navrow{gap:8px}.card{gap:13px;padding:16px}}
 </style>
 </head>
@@ -446,18 +450,12 @@ var DEMOS={
 };
 /* Tom Merrick, 20 Minute Mobility For Golfers: start second of each move in his video */
 var TOM="PO2CMKSD6NE";
-/* the 10 move flow as a guided warm up. t = seconds per hold, sides = 2 means left then right */
+/* Golf Stretch: one page of pictures, nothing to run */
 var STRETCH=[
- {n:"Lu Shoulder Rotations",t:60,sides:1,at:26,r:"60 sec"},
- {n:"All-Fours Chest Opener",t:45,sides:2,at:106,r:"45 sec / side"},
- {n:"Quadruped T-Spine Rotation",t:40,sides:2,at:238,r:"5 / side"},
- {n:"Thread the Needle",t:45,sides:2,at:377,r:"45 sec / side"},
- {n:"Side Plank Reach",t:40,sides:2,at:494,r:"5 / side"},
- {n:"90/90 Hip Switches",t:45,sides:1,at:667,r:"10 total"},
- {n:"90/90 Forward Fold",t:60,sides:2,at:737,r:"60 sec / side"},
- {n:"90/90 Rear Hip Twist",t:30,sides:2,at:836,r:"30 sec / side"},
- {n:"Bent-Knee Hamstring Switches",t:60,sides:1,at:1029,r:"60 sec"},
- {n:"Low Lunge Hip Opener",t:45,sides:2,at:1141,r:"45 sec / side"}
+ ["Lu Shoulder Rotations","60 sec"],["All-Fours Chest Opener","45 sec / side"],["Quadruped T-Spine Rotation","5 / side"],
+ ["Thread the Needle","45 sec / side"],["Side Plank Reach","5 / side"],["90/90 Hip Switches","10 total"],
+ ["90/90 Forward Fold","60 sec / side"],["90/90 Rear Hip Twist","30 sec / side"],["Bent-Knee Hamstring Switches","60 sec"],
+ ["Low Lunge Hip Opener","45 sec / side"]
 ];
 /* ==================== PHOTOS AND CLIPS ==================== */
 function demoOf(name,vid,at){
@@ -592,11 +590,11 @@ function awake(on){
  if(!on){if(WL){try{WL.release()}catch(e){}WL=null}return}
  if(WL||!navigator.wakeLock)return;
  try{navigator.wakeLock.request("screen").then(function(l){
-  if(S.view!=="run"&&S.view!=="warm"){l.release();return}
+  if(!/run|warm$|card/.test(S.view)){l.release();return}
   WL=l;l.addEventListener("release",function(){WL=null})}).catch(function(){})}catch(e){}
 }
 document.addEventListener("visibilitychange",function(){
- if(document.visibilityState==="visible"){if(S.view==="run"||S.view==="warm"){awake(true)}clkTick()}else saveLive()});
+ if(document.visibilityState==="visible"){if(/run|warm$|card/.test(S.view)){awake(true)}clkTick()}else saveLive()});
 
 /* ==================== NUMBERS ==================== */
 function D(){return PROGRAM[S.day]}
@@ -631,13 +629,13 @@ function holdOf(r){
 
 /* ==================== HOME ==================== */
 function warmCards(from){
- return '<button class="card" onclick="openWarmup(\'golf\',\''+from+'\')">'+thumb("Trunk Rotations with a Club",72)
+ return '<button class="card" onclick="openWarmup(\''+from+'\')">'+thumb("Trunk Rotations with a Club",72)
   +'<div style="min-width:0"><h2>Golf Warm Up <span class="badge">7 min</span></h2>'
   +'<div class="sub">Moving warm up that ends with ramp-up swings. Best right before you train or tee off.</div></div>'
   +'<div class="chev">&rsaquo;</div></button>'
-  +'<button class="card" onclick="openWarmup(\'stretch\',\''+from+'\')">'+thumb("Low Lunge Hip Opener",72)
-  +'<div style="min-width:0"><h2>Golf Stretch <span class="badge">'+Math.round(routineSecs("stretch")/60)+' min</span></h2>'
-  +'<div class="sub">10 longer holds for shoulders, spine, hips and hamstrings. Hands free, it calls the sides.</div></div>'
+  +'<button class="card" onclick="stretchCard(\''+from+'\')"><span class="ph noimg" style="width:72px;height:72px">'+icon("Low Lunge Hip Opener",60)+'</span>'
+  +'<div style="min-width:0"><h2>Golf Stretch <span class="badge">10 moves</span></h2>'
+  +'<div class="sub">All 10 moves on one page. No timers.</div></div>'
   +'<div class="chev">&rsaquo;</div></button>';
 }
 function home(){
@@ -703,13 +701,13 @@ function openDayPicker(){
  var o=PROGRAM.map(function(d,i){var c=dayCount(d.id);
   return["Day "+(i+1)+" \u00b7 "+d.title,c.got?c.got+" of "+c.tot+" sets logged":d.blocks.length+" blocks \u00b7 "+d.time,i===S.day?"g":"",
    function(){if(i===S.day){dayView();return}if(c.got)resumeDay(i);else startDay(i)}]});
- o.push(["Warm up or stretch","7 min warm up, or the 10 move stretch","",pickWarm]);o.push(["Cancel","","",null]);
+ o.push(["Warm up or stretch","7 min warm up, or the golf stretch page","",pickWarm]);o.push(["Cancel","","",null]);
  ask("Jump to","Skip around all you want. Each day keeps its own log.",o);
 }
 function pickWarm(){
  ask("Warm up first","",[
-  ["Golf Warm Up","7 min, keeps you moving, ends with ramp-up swings","g",function(){openWarmup("golf","day")}],
-  ["Golf Stretch",Math.round(routineSecs("stretch")/60)+" min, 10 longer holds","",function(){openWarmup("stretch","day")}],
+  ["Golf Warm Up","7 min, keeps you moving, ends with ramp-up swings","g",function(){openWarmup("day")}],
+  ["Golf Stretch","All 10 moves on one page, no timers","",function(){stretchCard("day")}],
   ["Cancel","","",null]]);
 }
 
@@ -887,76 +885,56 @@ function drawClock(){
    :'<button onclick="clkPause()">'+(CLK.paused?'Resume':'Pause')+'</button><button onclick="'+(CLK.i<CLK.ph.length-1?'clkSkip()':'stopClock()')+'">Skip</button>')+'</div>';
 }
 
-/* ==================== GUIDED WARM UPS ==================== */
+/* ==================== WARM UP AND STRETCH ==================== */
 var W=null,wInt=null;
-function cueFor(n){
- var i,d7=PROGRAM[dayIx("d7")];
- for(i=0;i<d7.ex.length;i++)if(d7.ex[i].n===n&&(W&&W.which==="stretch"))return{cue:d7.ex[i].cue,r:STRETCH[i].r,vid:TOM,at:STRETCH[i].at};
- for(i=0;i<WARMUP.length;i++)if(WARMUP[i].n===n)return{cue:WARMUP[i].cue,r:WARMUP[i].t+" sec"};
- return{cue:"",r:""};
+function stretchCard(from){
+ stopClock();closeSheet();S.view="card";awake(true);
+ app.innerHTML='<div class="top"><div class="toprow"><button class="back" onclick="'+(from==="day"?'dayView()':'home()')+'">&lsaquo; Back</button>'
+  +'<div class="t">GOLF STRETCH</div><div class="count"></div></div></div><div class="cue10">'
+  +STRETCH.map(function(m,i){return '<div>'+icon(m[0],150)+'<b>'+(i+1)+'. '+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>'}).join("")+'</div>';
+ window.scrollTo(0,0);
 }
-function phases(which){
- var out=[];
- if(which==="golf")WARMUP.forEach(function(w,m){out.push({m:m,n:w.n,t:w.t})});
- else STRETCH.forEach(function(w,m){
-  out.push({m:m,n:w.n,t:8,prep:"Get into position"});
-  for(var s=0;s<w.sides;s++){if(s)out.push({m:m,n:w.n,t:5,prep:"Switch sides"});
-   out.push({m:m,n:w.n,t:w.t,side:w.sides===2?(s?"Right side":"Left side"):""})}});
- return out;
-}
-function routineSecs(which){return phases(which).reduce(function(a,p){return a+p.t},0)}
-function openWarmup(which,from){
+function openWarmup(from){
  stopClock();closeSheet();S.view="warm";awake(true);
- var ph=phases(which);
- W={which:which,from:from,ph:ph,i:0,left:ph[0].t,end:now()+ph[0].t*1000,paused:false,keep:0,
-  title:which==="golf"?"GOLF WARM UP":"GOLF STRETCH",moves:which==="golf"?WARMUP:STRETCH,total:routineSecs(which)};
+ var ph=WARMUP;
+ W={from:from,ph:ph,i:0,left:ph[0].t,end:now()+ph[0].t*1000,paused:false,keep:0,shown:-1,total:ph.reduce(function(a,p){return a+p.t},0)};
  app.innerHTML='<div class="top"><div class="toprow"><button class="back" onclick="exitWarm()">&lsaquo; Back</button>'
-  +'<div class="t">'+W.title+'</div><div class="count" id="wcount"></div></div><div class="bar"><i id="wbar" style="width:0%"></i></div></div>'
-  +'<div class="wrap"><div class="wu"><div id="wart"></div><div class="wside" id="wside"></div><div class="num" id="wnum"></div><h2 id="wname"></h2><div class="cue2" id="wcue"></div>'
+  +'<div class="t">GOLF WARM UP</div><div class="count" id="wcount"></div></div><div class="bar"><i id="wbar" style="width:0%"></i></div></div>'
+  +'<div class="wrap"><div class="wu"><div id="wart"></div><div class="num" id="wnum"></div><h2 id="wname"></h2><div class="cue2" id="wcue"></div>'
   +'<div class="ring"><i id="wring" style="width:100%"></i></div></div><div class="wulist" id="wlist"></div></div>'
   +'<div class="nav"><div class="navrow"><button class="nbtn" onclick="wGo(-1)">Back</button><button class="nbtn" onclick="wPause()" id="wpause">Pause</button>'
   +'<button class="nbtn primary" onclick="wGo(1)">Next move</button></div></div>';
- window.scrollTo(0,0);W.shown=-1;wDraw();if(wInt)clearInterval(wInt);wInt=setInterval(wTick,200);
+ window.scrollTo(0,0);wDraw();if(wInt)clearInterval(wInt);wInt=setInterval(wTick,200);
 }
 function wTick(){
  if(!W||S.view!=="warm"||W.paused)return;
  var l=Math.ceil((W.end-now())/1000),moved=false;
  while(l<=0){if(W.i>=W.ph.length-1){warmDone();return}
   W.i++;W.end+=W.ph[W.i].t*1000;l=Math.ceil((W.end-now())/1000);moved=true}
- if(moved)beep(W.ph[W.i].prep?2:1,W.ph[W.i].prep?760:990);
+ if(moved)beep(1,990);
  if(l!==W.left||moved){W.left=l;if(l<=3&&!moved)beep(1,620);wDraw()}
 }
 function wDraw(){
- var p=W.ph[W.i],m=p.m,c=cueFor(p.n);
- el("wnum").textContent=mmss(W.left);
- el("wside").textContent=p.prep||p.side||(W.which==="stretch"?"Hold":"");el("wside").className="wside"+(p.prep?" prep":"");
- el("wring").style.width=(W.left/p.t*100)+"%";
- var dn=p.t-W.left;for(var k=0;k<W.i;k++)dn+=W.ph[k].t;
- el("wbar").style.width=(dn/W.total*100)+"%";
+ var p=W.ph[W.i],dn=p.t-W.left;for(var k=0;k<W.i;k++)dn+=W.ph[k].t;
+ el("wnum").textContent=mmss(W.left);el("wring").style.width=(W.left/p.t*100)+"%";el("wbar").style.width=(dn/W.total*100)+"%";
  el("wpause").textContent=W.paused?"Resume":"Pause";
- if(W.shown===m)return;W.shown=m; /* only touch the photo when the move changes, so a playing clip is not cut off */
- el("wcount").textContent=(m+1)+" / "+W.moves.length;el("wname").textContent=p.n;el("wcue").textContent=c.cue;
- el("wart").innerHTML=media(p.n,c.vid,c.at);
- el("wlist").innerHTML=W.moves.map(function(x,i){
-  return '<button class="wrowb'+(i===m?' on':'')+'" onclick="wJump('+i+')">'+thumb(x.n,44)+'<b>'+(i<m?'&#10003; ':'')+esc(x.n)+'</b><span>'+esc(x.r||x.t+' sec')+'</span></button>'}).join("");
+ if(W.shown===W.i)return;W.shown=W.i; /* only touch the photo when the move changes, so a playing clip is not cut off */
+ el("wcount").textContent=(W.i+1)+" / "+W.ph.length;el("wname").textContent=p.n;el("wcue").textContent=p.cue;el("wart").innerHTML=media(p.n);
+ el("wlist").innerHTML=W.ph.map(function(x,i){
+  return '<button class="wrowb'+(i===W.i?' on':'')+'" onclick="wSet('+i+')">'+thumb(x.n,44)+'<b>'+(i<W.i?'&#10003; ':'')+esc(x.n)+'</b><span>'+x.t+' sec</span></button>'}).join("");
 }
-function wSet(i){W.i=i;W.left=W.ph[i].t;W.end=now()+W.left*1000;W.keep=W.left*1000;wDraw()}
-function wJump(m){for(var i=0;i<W.ph.length;i++)if(W.ph[i].m===m){wSet(i);window.scrollTo(0,0);return}}
+function wSet(i){W.i=i;W.left=W.ph[i].t;W.end=now()+W.left*1000;W.keep=W.left*1000;wDraw();window.scrollTo(0,0)}
 function wGo(dir){
- var m=W.ph[W.i].m;
- if(dir>0){if(m>=W.moves.length-1)warmDone();else wJump(m+1);return}
- var first=0;for(var i=0;i<W.ph.length;i++)if(W.ph[i].m===m){first=i;break}
- if(W.i>first||W.ph[W.i].t-W.left>3||m===0)wJump(m);else wJump(m-1);
+ if(dir>0){if(W.i>=W.ph.length-1)warmDone();else wSet(W.i+1);return}
+ wSet(W.i===0||W.ph[W.i].t-W.left>3?W.i:W.i-1);
 }
 function wPause(){if(W.paused){W.end=now()+W.keep;W.paused=false}else{W.keep=W.end-now();W.paused=true}wDraw()}
 function wStop(){if(wInt){clearInterval(wInt);wInt=null}awake(false)}
 function leaveWarm(){var f=W&&W.from;wStop();W=null;if(f==="day"&&S.sess)dayView();else home()}
 function exitWarm(){leaveWarm()}
 function warmDone(){
- wStop();var f=W.from,st=W.which==="stretch";DB.warmToday=ymd();save();beep(3,760);S.view="warmdone";app.innerHTML="";
- var o=[[f==="day"?"Back to blocks":"Back to days","","g",leaveWarm]];
- if(st)o.unshift(["Add the 7 min warm up","Gets you moving again and ends with swings","",function(){openWarmup("golf",f)}]);
- ask(st?"Loose":"Warm. Go train.",st?"Long holds can take a little pop out of the first few minutes. Take some ramp-up swings before you go full speed.":"Hips, spine and shoulders are open. Move fast today.",o,2);
+ wStop();var f=W.from;DB.warmToday=ymd();save();beep(3,760);S.view="warmdone";app.innerHTML="";
+ ask("Warm. Go train.","Hips, spine and shoulders are open. Move fast today.",[[f==="day"?"Back to blocks":"Back to days","","g",leaveWarm]],2);
 }
 
 /* ==================== FINISH AND HISTORY ==================== */
